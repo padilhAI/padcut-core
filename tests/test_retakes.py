@@ -10,7 +10,7 @@ def speech(*parts, speaker=None):
     """Fake ASR output. parts: texts and pauses (float seconds). Each word lasts 0.3 s, 0.05 s apart."""
     words, t = [], 1.0
     for part in parts:
-        if isinstance(part, (int, float)):
+        if isinstance(part, int | float):
             t += part
             continue
         text, who = (part if isinstance(part, tuple) else (part, speaker))
@@ -77,7 +77,8 @@ class Retakes(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def test_spans_without_the_retake(self):
-        w = speech('Bom dia.', .4, 'O cliente não compra', 1.0, 'O cliente não compra o produto, ele compra o resultado.')
+        w = speech('Bom dia.', .4, 'O cliente não compra', 1.0,
+                   'O cliente não compra o produto, ele compra o resultado.')
         spans, removed = plan_spans([(0, len(w) - 1)], w, 30, 60, 'natural', retake=True)
         self.assertEqual([r['text'] for r in removed], ['O cliente não compra'])
         self.assertEqual(removed[0]['kind'], 'retake')

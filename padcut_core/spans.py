@@ -43,7 +43,8 @@ def silence_rule(rhythm, silence=None):
             return min(hi, max(lo, float(silence.get(key, default))))
         except (TypeError, ValueError):
             return default
-    return {'min_gap': clamp('min_gap', .8), 'pad': clamp('pad', .10), 'keep_sentence': bool(silence.get('keep_sentence', True))}
+    return {'min_gap': clamp('min_gap', .8), 'pad': clamp('pad', .10),
+            'keep_sentence': bool(silence.get('keep_sentence', True))}
 
 
 def build_spans(c, words, fps, duration, rhythm='natural', silence=None):

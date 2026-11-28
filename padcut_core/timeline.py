@@ -47,7 +47,8 @@ def render(words, spans, removed, duration, zoom_windows=(), width=1200, title='
     wy = y + 40
     rows.append(f'<text x="{pad}" y="{wy + 10}" class="s">words</text>')
     for w in words:
-        rows.append(f'<rect x="{sx(w["start"]):.1f}" y="{wy}" width="{max(1.5, sx(w["end"]) - sx(w["start"]) - 1.5):.1f}" '
+        width = max(1.5, sx(w['end']) - sx(w['start']) - 1.5)
+        rows.append(f'<rect x="{sx(w["start"]):.1f}" y="{wy}" width="{width:.1f}" '
                     f'height="12" rx="2" fill="{COLORS["muted"]}"><title>{escape(w["word"])} '
                     f'{w["start"]:.2f}–{w["end"]:.2f}s</title></rect>')
 
@@ -61,7 +62,8 @@ def render(words, spans, removed, duration, zoom_windows=(), width=1200, title='
                     f'height="26" fill="{COLORS["keep"]}"/>')
         cursor += d
     for a, b in zoom_windows:
-        rows.append(f'<rect x="{sx(a):.1f}" y="{oy + 36}" width="{sx(b) - sx(a):.1f}" height="6" rx="3" fill="{COLORS["zoom"]}"/>')
+        rows.append(f'<rect x="{sx(a):.1f}" y="{oy + 36}" width="{sx(b) - sx(a):.1f}" height="6" rx="3" '
+                    f'fill="{COLORS["zoom"]}"/>')
 
     # legend + list of removals
     ly = oy + 74

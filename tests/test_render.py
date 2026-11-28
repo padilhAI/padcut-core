@@ -35,7 +35,8 @@ class Graph(unittest.TestCase):
 
 class Cli(unittest.TestCase):
     def test_plan_json_and_svg(self):
-        w = speech('Bom dia.', .4, 'O cliente não compra', 1.0, 'O cliente não compra o produto, ele compra o resultado.')
+        w = speech('Bom dia.', .4, 'O cliente não compra', 1.0,
+                   'O cliente não compra o produto, ele compra o resultado.')
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / 't.json'
             src.write_text(json.dumps({'duration': w[-1]['end'] + 1, 'words': w}), encoding='utf-8')
@@ -59,10 +60,11 @@ class RealRender(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             src, dst = Path(tmp) / 'in.mp4', Path(tmp) / 'out.mp4'
             subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=160x90:r=30:d=4',
-                            '-f', 'lavfi', '-i', 'sine=f=440:d=4', '-shortest', '-pix_fmt', 'yuv420p', str(src)], check=True)
+                            '-f', 'lavfi', '-i', 'sine=f=440:d=4', '-shortest', '-pix_fmt', 'yuv420p', str(src)],
+                           check=True)
             subprocess.run(ffmpeg.command(src, dst, SPANS), check=True)
-            out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(dst)],
-                                 check=True, capture_output=True, text=True).stdout
+            probe = ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(dst)]
+            out = subprocess.run(probe, check=True, capture_output=True, text=True).stdout
             self.assertAlmostEqual(float(out), 1.75, delta=.1)
 
 

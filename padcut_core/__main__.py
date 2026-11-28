@@ -77,7 +77,8 @@ def main(argv=None):
         if result['zoom']['windows'] and not args.audio_only:
             w, h = (int(x) for x in args.size.lower().split('x'))
             zf, _ = zoom.filters(remap_words(words, result['spans']), result['output_duration'], args.zoom, w, h)
-        cmd = ffmpeg.command(args.render[0], args.render[1], result['spans'], video=not args.audio_only, zoom_filters=zf)
+        cmd = ffmpeg.command(args.render[0], args.render[1], result['spans'],
+                             video=not args.audio_only, zoom_filters=zf)
         subprocess.run(cmd, check=True)
         print(f'  rendered: {args.render[1]}')
     return 0
