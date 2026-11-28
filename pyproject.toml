@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "padcut-core"
+version = "0.1.0"
+description = "Word-accurate edit planning for talking-head video: retakes, pauses and emphasis zoom from an ASR transcript."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Paulo Padilha" }]
+dependencies = []
+
+[project.scripts]
+padcut = "padcut_core.__main__:main"
+
+[tool.setuptools]
+packages = ["padcut_core"]

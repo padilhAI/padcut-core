@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+examples/demo/asr/
+examples/demo/*.aiff
+examples/demo/*.wav
+examples/demo/demo.filter

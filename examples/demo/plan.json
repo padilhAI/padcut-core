@@ -1,0 +1,37 @@
+{
+  "duration": 19.833,
+  "output_duration": 12.933,
+  "fps": 30,
+  "rhythm": "dynamic",
+  "spans": [
+    {
+      "start": 0.0,
+      "end": 2.833
+    },
+    {
+      "start": 6.733,
+      "end": 11.1
+    },
+    {
+      "start": 12.733,
+      "end": 16.233
+    },
+    {
+      "start": 17.4,
+      "end": 19.633
+    }
+  ],
+  "removed": [
+    {
+      "start": 3.52,
+      "end": 5.3,
+      "kind": "retake",
+      "text": "O cliente não o compra."
+    }
+  ],
+  "zoom": {
+    "level": "off",
+    "windows": []
+  },
+  "text": "Bom dia! Hoje eu quero falar de preço. O cliente não o compra o produto, ele compra o resultado. E isso? Isso muda tudo na hora de cobrar. Você já fez essa conta?"
+}
