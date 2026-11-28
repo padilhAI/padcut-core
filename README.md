@@ -1,5 +1,7 @@
 # padcut-core
 
+[![tests](https://github.com/padilhaDEVELO/padcut-core/actions/workflows/tests.yml/badge.svg)](https://github.com/padilhaDEVELO/padcut-core/actions/workflows/tests.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-FF7900) ![no dependencies](https://img.shields.io/badge/dependencies-none-9D9D9F)
+
 **Word-accurate edit planning for talking-head video.** Give it a word-level transcript (Whisper-style) and it decides what to keep: it drops retakes ("the client doesn't… the client doesn't buy the product"), glued repeats and drawn-out sounds, tightens pauses, snaps every cut to a video frame and adds a gentle punch-in on emphasis. The plan renders in a single FFmpeg pass.
 
 This is the editing engine of **[Pad Cut AI](https://github.com/padilhaDEVELO/pad-cut-ai-releases)**, a desktop app (macOS and Windows) I built that turns long videos into ready-to-post vertical clips. The app itself is private; this repository is the core logic, extracted so it can be read, run and tested on its own.
