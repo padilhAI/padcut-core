@@ -67,7 +67,7 @@ The whole demo can be rebuilt offline with [`examples/demo/make_demo.sh`](exampl
 python -m unittest -v
 ```
 
-26 tests plus a `ruff` lint, run on every push for Python 3.10–3.12 (see [CI](.github/workflows/tests.yml)). They cover each retake rule and its false positives, frame-safe edges, custom pause clamping, the zoom curve values, and two real FFmpeg renders: output duration matches the plan, and a zoomed frame keeps its size with no black borders. Test speech is Brazilian Portuguese, the language the app was built for; the logic itself is language-agnostic.
+27 tests plus a `ruff` lint, run on every push for Python 3.10–3.12 (see [CI](.github/workflows/tests.yml)). They cover each retake rule and its false positives, frame-safe edges, custom pause clamping, the zoom curve values, and two real FFmpeg renders: output duration matches the plan, and a zoomed frame keeps its size with no black borders. Test speech is Brazilian Portuguese, the language the app was built for; the logic itself is language-agnostic.
 
 ## What I learned building it
 
