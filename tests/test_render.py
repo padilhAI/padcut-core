@@ -47,6 +47,16 @@ class Cli(unittest.TestCase):
             svg = (Path(tmp) / 't.svg').read_text(encoding='utf-8')
             self.assertTrue(svg.startswith('<svg') and svg.endswith('</svg>'))
             self.assertIn('O cliente não compra', svg)
+            self.assertIn(' width="1200" ', svg[:120])
+            self.assertIn('viewBox="0 0 1200 ', svg[:160])
+
+    def test_svg_keeps_the_requested_width(self):
+        # the per-word ticks must not overwrite the canvas width
+        w = speech('Bom dia.', .4, 'Hoje eu quero falar de preço.')
+        p = plan(w, w[-1]['end'] + 1)
+        svg = render(w, p['spans'], p['removed'], w[-1]['end'] + 1, width=900)
+        self.assertTrue(svg.startswith('<svg xmlns="http://www.w3.org/2000/svg" width="900" '))
+        self.assertIn('viewBox="0 0 900 ', svg[:160])
 
     def test_svg_escapes_text(self):
         w = speech('a <b> & c.')

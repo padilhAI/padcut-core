@@ -47,8 +47,8 @@ def render(words, spans, removed, duration, zoom_windows=(), width=1200, title='
     wy = y + 40
     rows.append(f'<text x="{pad}" y="{wy + 10}" class="s">words</text>')
     for w in words:
-        width = max(1.5, sx(w['end']) - sx(w['start']) - 1.5)
-        rows.append(f'<rect x="{sx(w["start"]):.1f}" y="{wy}" width="{width:.1f}" '
+        tick = max(1.5, sx(w['end']) - sx(w['start']) - 1.5)
+        rows.append(f'<rect x="{sx(w["start"]):.1f}" y="{wy}" width="{tick:.1f}" '
                     f'height="12" rx="2" fill="{COLORS["muted"]}"><title>{escape(w["word"])} '
                     f'{w["start"]:.2f}–{w["end"]:.2f}s</title></rect>')
 
