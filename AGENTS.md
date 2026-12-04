@@ -6,7 +6,7 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor and others) workin
 
 Paste this into your coding agent:
 
-> Clone https://github.com/padilhaDEVELO/padcut-core, read its AGENTS.md, run the tests and the demo, then explain how it decides that a sentence is a retake and why it sometimes refuses to cut.
+> Clone https://github.com/padilhAI/padcut-core, read its AGENTS.md, run the tests and the demo, then explain how it decides that a sentence is a retake and why it sometimes refuses to cut.
 
 ## What this is
 

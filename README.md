@@ -1,10 +1,10 @@
 # padcut-core
 
-[![tests](https://github.com/padilhaDEVELO/padcut-core/actions/workflows/tests.yml/badge.svg)](https://github.com/padilhaDEVELO/padcut-core/actions/workflows/tests.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-FF7900) ![no dependencies](https://img.shields.io/badge/dependencies-none-9D9D9F)
+[![tests](https://github.com/padilhAI/padcut-core/actions/workflows/tests.yml/badge.svg)](https://github.com/padilhAI/padcut-core/actions/workflows/tests.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-FF7900) ![no dependencies](https://img.shields.io/badge/dependencies-none-9D9D9F)
 
 **Word-accurate edit planning for talking-head video.** Give it a word-level transcript (Whisper-style) and it decides what to keep: it drops retakes ("the client doesn't… the client doesn't buy the product"), glued repeats and drawn-out sounds, tightens pauses, snaps every cut to a video frame and adds a gentle punch-in on emphasis. The plan renders in a single FFmpeg pass.
 
-This is the editing engine of **[Pad Cut AI](https://github.com/padilhaDEVELO/pad-cut-ai-releases)**, a desktop app (macOS and Windows) I built that turns long videos into ready-to-post vertical clips. The app itself is private; this repository is the core logic, extracted so it can be read, run and tested on its own.
+This is the editing engine of **[Pad Cut AI](https://github.com/padilhAI/pad-cut-ai-releases)**, a desktop app (macOS and Windows) I built that turns long videos into ready-to-post vertical clips. The app itself is private; this repository is the core logic, extracted so it can be read, run and tested on its own.
 
 ![Edit plan for the demo: source vs. output timeline](docs/timeline.svg)
 
@@ -41,7 +41,7 @@ flowchart LR
 Python 3.10+, no dependencies. FFmpeg only for rendering.
 
 ```bash
-git clone https://github.com/padilhaDEVELO/padcut-core && cd padcut-core
+git clone https://github.com/padilhAI/padcut-core && cd padcut-core
 
 # plan only
 python -m padcut_core examples/demo/transcript.json --retakes --rhythm dynamic
@@ -77,7 +77,7 @@ python -m unittest -v
 
 ## About
 
-Paulo Padilha, video editor and motion designer from Belém, Brazil, building tools for audiovisual workflows. Portfolio: [padilhadevelo.github.io/ppvfx-motion](https://padilhadevelo.github.io/ppvfx-motion/en/).
+Paulo Padilha, video editor and AI automation developer from Belém, Brazil. I build the tools I edit with, in Python, FFmpeg and LLM APIs. Developer page: [padilhai.github.io/ppvfx-motion/en/dev](https://padilhai.github.io/ppvfx-motion/en/dev/) · Video portfolio: [/en/](https://padilhai.github.io/ppvfx-motion/en/)
 
 I build with an AI pair-programmer (Claude Code). The product decisions, editing rules, test cases and validation on real footage are mine.
 
