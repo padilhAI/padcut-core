@@ -6,6 +6,8 @@
 
 This is the editing engine of **[Pad Cut AI](https://github.com/padilhAI/pad-cut-ai-releases)**, a desktop app (macOS and Windows) I built that turns long videos into ready-to-post vertical clips. The app itself is private; this repository is the core logic, extracted so it can be read, run and tested on its own.
 
+![What padcut-core does to the demo: the retake is struck out, pauses are tightened, 19.8 s becomes 12.9 s](docs/demo.gif)
+
 ![Edit plan for the demo: source vs. output timeline](docs/timeline.svg)
 
 *Real run, not a mock-up: Portuguese speech with a deliberate retake, transcribed by Whisper large-v3-turbo, planned with `--retakes --rhythm dynamic`. 19.8 s → 12.9 s. Watch the [source](examples/demo/before.mp4?raw=true) and the [edited output](examples/demo/after.mp4?raw=true): the orange timecode shows source time, so you can see exactly where it jumps.*
