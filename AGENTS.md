@@ -38,6 +38,12 @@ Expected first line of the plan-only run: `19.83 s -> 12.93 s, 4 spans`.
 
 CI (`.github/workflows/tests.yml`) runs ruff and the tests on Python 3.10, 3.11 and 3.12 on every push and pull request.
 
+## Commits and pull requests
+
+- Commit title: `type(scope): Summary` (types: feat, fix, refactor, perf, test, docs, chore, ci, build, deps, revert, style), at most 72 characters, no final period; then a blank line and a body saying **why**. Enable the check once per clone: `git config core.hooksPath .githooks`.
+- One subject per pull request. The description follows `.github/pull_request_template.md` (Why / What changed / Verification, with the numbers you measured). CI checks both on every pull request.
+- User-visible changes go under `## Unreleased` in `CHANGELOG.md`.
+
 ## Map
 
 | File | Role |

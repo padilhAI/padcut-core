@@ -8,6 +8,20 @@ jobs:
       - uses: astral-sh/ruff-action@v1
         with:
           version: '0.6.9'
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Commit messages follow type(scope) + body
+        run: python3 scripts/check_commit_message.py --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      - name: PR description has Why / What changed / Verification
+        if: github.actor != 'dependabot[bot]'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 scripts/check_commit_message.py --pr-body
   test:
     runs-on: ubuntu-latest
     strategy:
