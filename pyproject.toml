@@ -10,6 +10,21 @@ readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Paulo Padilha" }]
 dependencies = []
+keywords = ["video-editing", "asr", "whisper", "ffmpeg", "transcript"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video :: Non-Linear Editor",
+    "License :: Other/Proprietary License",
+]
+
+[project.urls]
+Homepage = "https://padilhai.github.io/ppvfx-motion/en/pad-cut-ai/"
+Repository = "https://github.com/padilhAI/padcut-core"
+Changelog = "https://github.com/padilhAI/padcut-core/blob/main/CHANGELOG.md"
 
 [project.scripts]
 padcut = "padcut_core.__main__:main"
