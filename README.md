@@ -1,4 +1,4 @@
-# padcut-core
+<h1><img src="docs/banner.png" alt="padcut-core: word-accurate edit planning for talking-head video. Word timestamps in, retakes dropped, pauses tightened, one FFmpeg pass out."></h1>
 
 [![tests](https://github.com/padilhAI/padcut-core/actions/workflows/tests.yml/badge.svg)](https://github.com/padilhAI/padcut-core/actions/workflows/tests.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-FF7900) ![no dependencies](https://img.shields.io/badge/dependencies-none-9D9D9F)
 
